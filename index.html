@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOB Ops Daily Report Generator</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    padding:30px;
+}
+
+.container{
+    max-width:750px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+input, select, textarea, button{
+    width:100%;
+    padding:12px;
+    margin-top:12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:15px;
+    box-sizing:border-box;
+}
+
+textarea{
+    resize:none;
+    overflow:hidden;
+    line-height:1.5;
+    min-height:150px;
+}
+
+button{
+    background:green;
+    color:white;
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    background:darkgreen;
+}
+.note{
+    text-align:center;
+    font-size:12px;
+    color:#666;
+    margin-top:-10px;
+    margin-bottom:20px;
+    line-height:1.5;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>SOB Ops Daily Report Generator</h2>
+
+<p class="note">
+This is a default report. Kindly check before sending.<br>
+यह एक डिफ़ॉल्ट रिपोर्ट है, कृपया भेजने से पहले जांच लें।
+</p>
+   <input type="text" id="fname" placeholder="First Name"
+oninput="this.value=this.value.replace(/[^A-Za-z ]/g,'')">
+
+<input type="text" id="lname" placeholder="Last Name"
+oninput="this.value=this.value.replace(/[^A-Za-z ]/g,'')">
+    <select id="location">
+
+        <option value="">Select Location</option>
+
+        <option value="1st Counter">1st Counter</option>
+        <option value="2nd Counter">2nd Counter</option>
+        <option value="3rd Counter">3rd Counter</option>
+        <option value="4th Counter">4th Counter</option>
+        <option value="5th Counter">5th Counter</option>
+        <option value="6th Counter">6th Counter</option>
+        <option value="7th Counter">7th Counter</option>
+        <option value="8th Counter">8th Counter</option>
+
+        <option value="Ground Floor Counter 10">Ground Floor Counter 10</option>
+        <option value="Ground Floor Counter 11">Ground Floor Counter 11</option>
+
+        <option value="Group Counter">Group Counter</option>
+        <option value="Group Counter/Lost & Found">Group Counter/Lost & Found</option>
+
+        <option value="280 ft.">280 ft.</option>
+        <option value="270 ft.">270 ft.</option>
+
+        <option value="Nij Aatma Manthan">Nij Aatma Manthan</option>
+
+        <option value="Divyanubhuti Demo Area">Divyanubhuti Demo Area</option>
+
+        <option value="Statue Ground Floor">Statue Ground Floor</option>
+
+        <option value="VIP Gate">VIP Gate</option>
+
+        <option value="Sangam Sthal">Sangam Sthal</option>
+
+        <option value="Upgrade Counter/Statue Steps">Upgrade Counter/Statue Steps</option>
+
+    </select>
+
+    <textarea id="output" placeholder="Report will appear automatically..."></textarea>
+
+    <button onclick="copyReport()">Copy Report</button>
+
+</div>
+
+<script>
+
+const counterReport = `AC: Working
+Cash Drawer Key: Available
+Change/Bands: Available
+Chargers: Working
+Maps: Available
+PhonePe Speaker: Working
+POS/EDC/Printer: OK
+Telephone: Working
+TVs: On
+Cleaning: Done
+Maintenance: Not required.`;
+
+const groupCounterReport = `AC: Working
+Cash Drawer Key: Available
+Change/Bands: Available
+Chargers: Working
+Discount Coupons: Available
+Maps: Available
+PhonePe Speaker: Working
+POS/EDC/Printer: OK
+Ref. Bands: Available
+Telephone: Working
+TVs: On
+Cleaning: Done
+Maintenance: Not required.`;
+
+const reports = {
+
+"1st Counter": counterReport,
+"2nd Counter": counterReport,
+"3rd Counter": counterReport,
+"4th Counter": counterReport,
+"5th Counter": counterReport,
+"6th Counter": counterReport,
+"7th Counter": counterReport,
+"8th Counter": counterReport,
+
+"Ground Floor Counter 10": counterReport,
+"Ground Floor Counter 11": counterReport,
+
+"Group Counter": groupCounterReport,
+"Group Counter/Lost & Found": groupCounterReport,
+
+"280 ft.": `Aroma Diffuser: Working
+Benches: OK
+Carpets: OK
+Exit Symbols: OK
+Fire Extinguishers: OK
+Glass Bridge: Clean
+Lights & Sound: OK
+Queue Managers: OK
+Telephone: Working
+Cleaning: OK
+Maintenance: Not required.`,
+
+"270 ft.": `Aroma Diffuser: Working
+Benches: OK
+Carpets: OK
+Door Lock: OK
+Drinking Water: Available
+Exit Symbols: OK
+Fire Extinguishers: OK
+Glass Bridge: Clean
+Lights & Sound: OK
+Queue Managers: OK
+Telephone: Working
+Cleaning: OK
+Maintenance: Not required.`,
+
+"Nij Aatma Manthan": `AC: Working
+Aroma Diffuser: Working
+Benches: OK
+EDC: Working
+Exit Symbols: On
+Handheld Scanner: Working and Charged
+Lights: On
+POS: Working
+POS & EDC Rolls: Available
+Printer: Working
+Queue Managers: OK
+Signages: OK
+Sound: On
+Tabs & NBA: OK
+TV: Working
+Cleaning: Complete
+Maintenance: Not required.
+
+Zone wise Report
+• Zone 6 Samundra Manthan: Projection wall paint slightly different at middle & 1 RGB light not working.
+• Zone 7 Kalptaru Vriksh: Prop roots are entangled.
+• Zone 8/9 Crystal Terrain: 2 DMX lights not working.
+• Zone 11 Kinetic Wall: 1 Flap pair not working.
+• Zone 16 Laser Harps:
+   • 36 lasers' sound not working.
+   • All 3 fog machines are working properly.
+   • More than half of the laser plates are detached from their place.
+
+All zones lights, sound & ACs all OK,
+All projections are playing perfectly.`,
+
+"Divyanubhuti Demo Area": `Benches: OK
+Cooler: OK
+Printer: Working
+Signages: OK
+Sound: On
+Tab: OK
+Cleaning: Complete
+Maintenance: Not required.`,
+
+"Statue Ground Floor": `Aroma Diffuser: Working
+Baby Care Room: OK
+Benches: OK
+Emergency Exit map: On
+Exit Symbols: Working
+Handscan Machine: Available & Working
+Lights: Working
+Queue Managers: Available
+Sound: Working
+TVs: OK
+Undertaking Forms: Available
+Urli Flower Pot: OK
+VIP Lounge: OK
+Cleaning: Done
+Maintenance: Not required.`,
+
+"VIP Gate": `Benches: OK
+Change/Bands: Available
+Charger: Available & Working
+Cooler: OK
+Drinking Water: Available
+EDC: Available & Working
+Fan: OK
+Hand Scan Machine: Available & Working
+Maps: Available
+Park Music: On
+POS: Available & Working
+Printer: Available & Working
+Cleaning: OK
+Maintenance: Not required.`,
+
+"Sangam Sthal": `Benches: OK
+Music: ON
+Maps: Available
+Walkie Talkie: Available
+Cleaning: OK
+Maintenance: Not required.`,
+
+"Upgrade Counter/Statue Steps": `Benches: OK
+Cabin: All OK
+Carpets: OK
+Cooler: OK
+Fan & Light: OK
+POS/EDC/Printer: OK
+Queue Managers: OK
+Sound: OK
+Telephone: OK
+TV: On
+Cleaning: Done
+Maintenance: Not required.`
+
+};
+
+function capitalize(text){
+    return text
+    .toLowerCase()
+    .split(' ')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
+
+function generateReport(){
+
+    const fname = capitalize(document.getElementById("fname").value.trim());
+    const lname = capitalize(document.getElementById("lname").value.trim());
+    const location = document.getElementById("location").value;
+
+    if(fname === "" || lname === "" || location === ""){
+        document.getElementById("output").value = "";
+        return;
+    }
+
+    const report = `Reported By: ${fname} ${lname}
+Location: ${location}
+
+${reports[location]}`;
+
+    const textarea = document.getElementById("output");
+
+    textarea.value = report;
+
+    textarea.style.height = "auto";
+    textarea.style.height = textarea.scrollHeight + "px";
+}
+
+document.getElementById("fname").addEventListener("input", generateReport);
+document.getElementById("lname").addEventListener("input", generateReport);
+document.getElementById("location").addEventListener("change", generateReport);
+
+function copyReport(){
+
+    const output = document.getElementById("output");
+
+    if(output.value.trim() === ""){
+        alert("No report to copy.");
+        return;
+    }
+
+    navigator.clipboard.writeText(output.value);
+
+    alert("Report copied!");
+}
+
+</script>
+
+</body>
+</html>
